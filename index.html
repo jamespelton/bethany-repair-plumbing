@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bethany Repair Plumbing & Rooter - The Drain Specialist. 24/7 Emergency Service in Lincoln, NE. 15+ Years Experience. Call (402) 304-9133">
-    <title>Bethany Repair Plumbing & Rooter - The Drain Specialist | Lincoln, NE</title>
+    <meta name="description" content="Lincoln Pet Parlor - Premier dog grooming services in Lincoln, Nebraska. Expert grooming with care and pride.">
+    <title>Lincoln Pet Parlor - Expert Dog Grooming in Lincoln, NE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,12 +16,13 @@
         }
 
         :root {
-            --primary-blue: #1E5A8E;
-            --accent-orange: #F29B3D;
-            --white: #ffffff;
-            --light-gray: #f5f5f5;
-            --dark-gray: #333333;
-            --text-gray: #666666;
+            --primary-color: #8B6F47;
+            --secondary-color: #4A7C9E;
+            --accent-color: #D4A574;
+            --dark-color: #2C2416;
+            --light-color: #F8F6F3;
+            --white: #FFFFFF;
+            --gray: #666666;
         }
 
         html {
@@ -26,99 +30,108 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-color);
             line-height: 1.6;
-            color: var(--dark-gray);
+            overflow-x: hidden;
         }
 
-        /* Header */
-        header {
-            background: var(--primary-blue);
-            color: var(--white);
-            padding: 1rem 0;
+        /* Navigation */
+        nav {
             position: fixed;
             width: 100%;
-            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            animation: slideDown 0.5s ease-out;
+            transition: all 0.3s ease;
         }
 
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+        nav.scrolled {
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.15);
         }
 
-        .header-container {
+        .nav-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        .logo span {
-            color: var(--accent-orange);
-        }
-
-        .header-contact {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
             display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: '🐾';
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
             gap: 2rem;
             align-items: center;
         }
 
-        .phone-link {
-            color: var(--white);
+        .nav-links a {
             text-decoration: none;
-            font-size: 1.3rem;
-            font-weight: bold;
+            color: var(--dark-color);
+            font-weight: 500;
             transition: color 0.3s ease;
+            position: relative;
         }
 
-        .phone-link:hover {
-            color: var(--accent-orange);
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
         }
 
-        .emergency-badge {
-            background: var(--accent-orange);
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            animation: pulse 2s infinite;
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #2a6fa8 100%);
-            color: var(--white);
-            padding: 10rem 2rem 6rem;
-            text-align: center;
-            margin-top: 70px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4A7C9E 0%, #8B6F47 100%);
             position: relative;
             overflow: hidden;
+            padding-top: 80px;
         }
 
         .hero::before {
@@ -128,16 +141,34 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M20,50 Q30,30 40,50 T60,50 Q70,70 80,50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/></svg>');
             opacity: 0.3;
         }
 
+        .paw-print {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .paw-1 { top: 10%; left: 10%; font-size: 3rem; animation-delay: 0s; }
+        .paw-2 { top: 70%; right: 15%; font-size: 2.5rem; animation-delay: 1s; }
+        .paw-3 { top: 30%; right: 20%; font-size: 2rem; animation-delay: 2s; }
+        .paw-4 { bottom: 20%; left: 15%; font-size: 2.8rem; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
         .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 2rem;
             position: relative;
             z-index: 1;
-            animation: fadeInUp 0.8s ease-out;
+            animation: fadeInUp 1s ease;
         }
 
         @keyframes fadeInUp {
@@ -152,69 +183,51 @@
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .hero .tagline {
-            font-size: 1.5rem;
-            color: var(--accent-orange);
-            margin-bottom: 1rem;
-            font-weight: bold;
+            line-height: 1.2;
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             margin-bottom: 2rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+            opacity: 0.95;
         }
 
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border: none;
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
             border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        .cta-button {
             display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
             transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
-        .btn-primary {
-            background: var(--accent-orange);
-            color: var(--white);
-            box-shadow: 0 4px 15px rgba(242, 155, 61, 0.4);
-        }
-
-        .btn-primary:hover {
-            background: #e08a2c;
+        .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(242, 155, 61, 0.6);
-        }
-
-        .btn-secondary {
-            background: var(--white);
-            color: var(--primary-blue);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-secondary:hover {
-            background: var(--light-gray);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            background: #E5B685;
         }
 
         /* Section Styles */
@@ -222,35 +235,23 @@
             padding: 5rem 2rem;
         }
 
-        .section-title {
+        .section-header {
             text-align: center;
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: var(--accent-orange);
-            border-radius: 2px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.2rem;
-            color: var(--text-gray);
             margin-bottom: 3rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
         }
 
         .container {
@@ -258,63 +259,24 @@
             margin: 0 auto;
         }
 
-        /* About Section */
-        .about {
-            background: var(--light-gray);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .about-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .about-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        .about-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .about-card h3 {
-            color: var(--primary-blue);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .about-card p {
-            color: var(--text-gray);
-            line-height: 1.8;
-        }
-
         /* Services Section */
+        #services {
+            background: var(--light-color);
+        }
+
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
-            margin-top: 3rem;
+            margin-bottom: 3rem;
         }
 
         .service-card {
             background: var(--white);
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
-            border-top: 4px solid var(--primary-blue);
             position: relative;
             overflow: hidden;
         }
@@ -323,152 +285,257 @@
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(242, 155, 61, 0.1), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .service-card:hover::before {
-            left: 100%;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
         }
 
         .service-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            border-top-color: var(--accent-orange);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
         }
 
         .service-icon {
             font-size: 3rem;
-            color: var(--accent-orange);
             margin-bottom: 1rem;
         }
 
         .service-card h3 {
-            color: var(--primary-blue);
-            font-size: 1.4rem;
+            font-size: 1.5rem;
+            color: var(--primary-color);
             margin-bottom: 1rem;
         }
 
-        .service-card p {
-            color: var(--text-gray);
-            line-height: 1.8;
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
         }
 
-        /* Why Choose Us Section */
-        .why-choose {
-            background: var(--primary-blue);
+        .service-card ul li {
+            padding: 0.5rem 0;
+            color: var(--gray);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .included-features {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
             color: var(--white);
-        }
-
-        .why-choose .section-title {
-            color: var(--white);
-        }
-
-        .why-choose .section-subtitle {
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .feature-item {
-            text-align: center;
             padding: 2rem;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            transition: all 0.3s ease;
+            border-radius: 20px;
+            margin-top: 2rem;
         }
 
-        .feature-item:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: scale(1.05);
+        .included-features h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
         }
 
-        .feature-icon {
-            font-size: 3rem;
-            color: var(--accent-orange);
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list li::before {
+            content: '🐾';
+            font-size: 1.2rem;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
             margin-bottom: 1rem;
         }
 
-        .feature-item h3 {
-            font-size: 1.3rem;
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::after {
+            content: '🐕';
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background: var(--light-color);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--accent-color);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-stars {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .google-reviews {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .google-reviews h4 {
+            color: var(--primary-color);
             margin-bottom: 0.5rem;
         }
 
-        .feature-item p {
-            color: rgba(255, 255, 255, 0.9);
+        .google-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
         }
 
         /* Contact Section */
-        .contact {
-            background: var(--light-gray);
+        #contact {
+            background: var(--white);
         }
 
         .contact-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 3rem;
-            margin-top: 3rem;
         }
 
         .contact-info {
-            background: var(--white);
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            padding: 3rem;
+            border-radius: 20px;
+            color: var(--white);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
         }
 
         .contact-item {
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            background: var(--light-gray);
-            border-radius: 8px;
-            transition: all 0.3s ease;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
         }
 
-        .contact-item:hover {
-            background: var(--primary-blue);
-            color: var(--white);
-            transform: translateX(10px);
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
         }
 
-        .contact-item:hover .contact-label {
-            color: var(--accent-orange);
+        .hours-list {
+            list-style: none;
         }
 
-        .contact-label {
-            font-weight: bold;
-            color: var(--primary-blue);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .contact-value {
-            font-size: 1.1rem;
-        }
-
-        .contact-value a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-item:hover .contact-value a {
-            color: var(--white);
+        .hours-list li:last-child {
+            border-bottom: none;
         }
 
         .map-container {
-            border-radius: 10px;
+            height: 100%;
+            min-height: 400px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            height: 450px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
 
         .map-container iframe {
@@ -479,320 +546,370 @@
 
         /* Footer */
         footer {
-            background: var(--dark-gray);
+            background: var(--dark-color);
             color: var(--white);
-            padding: 3rem 2rem 1rem;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
         }
 
         .footer-content {
             max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
         }
 
-        .footer-section h3 {
-            color: var(--accent-orange);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
+        .social-links {
+            margin: 2rem 0;
         }
 
-        .footer-section p,
-        .footer-section ul {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 2;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li::before {
-            content: '→ ';
-            color: var(--accent-orange);
-            margin-right: 0.5rem;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        /* Scroll to Top Button */
-        .scroll-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--accent-orange);
-            color: var(--white);
+        .social-links a {
+            display: inline-block;
             width: 50px;
             height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            line-height: 50px;
+            text-align: center;
+            text-decoration: none;
             font-size: 1.5rem;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
             transition: all 0.3s ease;
-            z-index: 999;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            margin: 0 0.5rem;
         }
 
-        .scroll-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .scroll-top:hover {
-            background: var(--primary-blue);
+        .social-links a:hover {
+            background: var(--accent-color);
             transform: translateY(-5px);
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         /* Responsive Design */
         @media (max-width: 768px) {
-            .header-container {
-                justify-content: center;
-                text-align: center;
+            .menu-toggle {
+                display: flex;
             }
 
-            .header-contact {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 250px;
+                height: calc(100vh - 70px);
+                background: var(--white);
                 flex-direction: column;
-                gap: 1rem;
-                margin-top: 1rem;
+                padding: 2rem;
+                box-shadow: -2px 0 20px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+                align-items: flex-start;
             }
 
-            .hero {
-                padding: 8rem 1rem 4rem;
+            .nav-links.active {
+                right: 0;
             }
 
             .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero .tagline {
-                font-size: 1.2rem;
+                font-size: 2.5rem;
             }
 
             .hero p {
-                font-size: 1rem;
+                font-size: 1.1rem;
             }
 
-            .section-title {
-                font-size: 2rem;
+            .section-header h2 {
+                font-size: 2.2rem;
             }
 
-            .cta-buttons {
-                flex-direction: column;
-                align-items: stretch;
+            .services-grid {
+                grid-template-columns: 1fr;
             }
 
-            .btn {
-                padding: 1rem 2rem;
-                font-size: 1rem;
-            }
-
-            section {
-                padding: 3rem 1rem;
-            }
-
-            .services-grid,
-            .features-grid,
             .about-content {
                 grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
             }
 
             .contact-container {
                 grid-template-columns: 1fr;
             }
 
-            .map-container {
-                height: 300px;
+            .nav-container {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
             }
         }
 
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 1.5rem;
-            }
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
 
-            .logo {
-                font-size: 1.2rem;
-            }
+        .scroll-top.visible {
+            display: flex;
+        }
 
-            .phone-link {
-                font-size: 1.1rem;
-            }
+        .scroll-top:hover {
+            background: #E5B685;
+            transform: translateY(-5px);
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                Bethany Repair <span>Plumbing & Rooter</span>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Lincoln Pet Parlor</div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-            <div class="header-contact">
-                <a href="tel:4023049133" class="phone-link">📞 (402) 304-9133</a>
-                <div class="emergency-badge">24/7 EMERGENCY</div>
-            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:402-904-4074" class="cta-button">Call Now</a></li>
+            </ul>
         </div>
-    </header>
+    </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" id="home">
+        <div class="paw-print paw-1">🐾</div>
+        <div class="paw-print paw-2">🐾</div>
+        <div class="paw-print paw-3">🐾</div>
+        <div class="paw-print paw-4">🐾</div>
+
         <div class="hero-content">
-            <h1>Bethany Repair Plumbing & Rooter</h1>
-            <p class="tagline">The Drain Specialist</p>
-            <p>Professional Drain & Rooter Services in Lincoln, NE | 15+ Years of Trusted Service | Available 24/7 for Emergency Calls</p>
-            <div class="cta-buttons">
-                <a href="tel:4023049133" class="btn btn-primary">🚨 Call Now: (402) 304-9133</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            <h1>Premium Dog Grooming with Pride</h1>
+            <p>Expert grooming services in the heart of Lincoln, Nebraska. Your furry friend deserves the best!</p>
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span>4.8 Rating | 157 Google Reviews</span>
+            </div>
+            <a href="tel:402-904-4074" class="cta-button">Book Your Appointment</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Grooming Services</h2>
+                <p>Professional grooming tailored to your dog's needs</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🛁</div>
+                    <h3>Bath & Brush</h3>
+                    <p>A refreshing bath and thorough brushing to keep your pup clean and comfortable.</p>
+                    <ul>
+                        <li>Deep cleansing bath</li>
+                        <li>Gentle brushing & de-shedding</li>
+                        <li>Perfect for maintenance</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✂️</div>
+                    <h3>Full Groom</h3>
+                    <p>Complete grooming package including haircut, bath, and styling for a fresh look.</p>
+                    <ul>
+                        <li>Professional haircut</li>
+                        <li>Bath & brush service</li>
+                        <li>Breed-specific styling</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💅</div>
+                    <h3>A La Carte Services</h3>
+                    <p>Individual services to meet your specific needs.</p>
+                    <ul>
+                        <li>Nail trimming & filing</li>
+                        <li>Ear cleaning</li>
+                        <li>Pad clipping</li>
+                        <li>Face neatening</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="included-features">
+                <h3>Included with Every Package</h3>
+                <ul class="features-list">
+                    <li>Ear Cleaning</li>
+                    <li>Nail Trimming & Filing</li>
+                    <li>Anal Gland Expression</li>
+                    <li>Breath Spray</li>
+                    <li>Premium Cologne</li>
+                </ul>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section class="about" id="about">
+    <section id="about">
         <div class="container">
-            <h2 class="section-title">About Bethany Repair Plumbing</h2>
-            <p class="section-subtitle">Your trusted drain and rooter specialists serving Lincoln, NE and surrounding areas</p>
+            <div class="section-header">
+                <h2>About Lincoln Pet Parlor</h2>
+                <p>Where expertise meets compassion</p>
+            </div>
+
             <div class="about-content">
-                <div class="about-card">
-                    <div class="about-icon">🏆</div>
-                    <h3>15+ Years Experience</h3>
-                    <p>Over 15 years of professional plumbing experience serving the Lincoln community with expert drain cleaning and rooter services. Our expertise ensures your plumbing problems are solved right the first time.</p>
+                <div class="about-text">
+                    <h3>Expert Care for Your Furry Family</h3>
+                    <p>At Lincoln Pet Parlor, we understand that your dog is more than just a pet – they're family. That's why owner Adam and our dedicated team treat every dog with the care, attention, and expertise they deserve.</p>
+
+                    <p>With years of professional grooming experience and a genuine love for dogs, we specialize in creating a stress-free, comfortable environment where your pup can look and feel their absolute best.</p>
+
+                    <p>Our commitment to quality has earned us a 4.8-star rating from over 157 satisfied customers and a loyal community of 570+ followers on Facebook. We take pride in every groom, every wagging tail, and every happy customer.</p>
+
+                    <a href="#contact" class="cta-button">Get in Touch</a>
                 </div>
-                <div class="about-card">
-                    <div class="about-icon">⚡</div>
-                    <h3>24/7 Emergency Service</h3>
-                    <p>Plumbing emergencies don't wait, and neither do we. We're available 24 hours a day, 7 days a week to handle your urgent drain and sewer issues whenever they occur.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-icon">✅</div>
-                    <h3>Licensed & Insured</h3>
-                    <p>Fully licensed, bonded, and insured for your peace of mind. We maintain the highest standards of professionalism and safety in every job we undertake.</p>
-                </div>
+
+                <div class="about-image"></div>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
+    <!-- Testimonials Section -->
+    <section id="testimonials">
         <div class="container">
-            <h2 class="section-title">Our Services</h2>
-            <p class="section-subtitle">Comprehensive drain and rooter solutions for residential and commercial properties</p>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">🚨</div>
-                    <h3>Emergency Drain Cleaning</h3>
-                    <p>Fast, reliable emergency drain cleaning services available 24/7. We respond quickly to clear your drains and restore normal flow, minimizing damage and inconvenience to your property.</p>
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Don't just take our word for it</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Adam and his team are absolutely wonderful! My golden retriever always looks amazing after every visit. They're gentle, professional, and truly care about the dogs."</p>
+                        <p class="testimonial-author">- Sarah M.</p>
+                    </div>
                 </div>
-                <div class="service-card">
-                    <div class="service-icon">🔧</div>
-                    <h3>Professional Rooter Service</h3>
-                    <p>Expert rooter services using state-of-the-art equipment to clear even the toughest clogs. Our professional technicians have the tools and expertise to handle any drain obstruction.</p>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Best grooming experience in Lincoln! My nervous rescue dog is always comfortable here. The patience and care they show is unmatched. Highly recommend!"</p>
+                        <p class="testimonial-author">- Mike R.</p>
+                    </div>
                 </div>
-                <div class="service-card">
-                    <div class="service-icon">📹</div>
-                    <h3>Sewer Video Inspection</h3>
-                    <p>Advanced camera technology allows us to inspect your sewer lines and identify problems accurately. See exactly what's causing your drain issues before we fix them.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🏠</div>
-                    <h3>Main Line Clearing</h3>
-                    <p>Specialized main line clearing services to restore proper flow to your home's primary sewer line. We handle complex blockages that affect your entire plumbing system.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🚿</div>
-                    <h3>Kitchen & Bathroom Drain Clogs</h3>
-                    <p>Expert solutions for kitchen sinks, bathroom drains, tubs, and showers. From grease buildup to hair clogs, we clear them all quickly and effectively.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🌳</div>
-                    <h3>Tree Root Removal</h3>
-                    <p>Specialized equipment and techniques to remove invasive tree roots from your sewer lines. We eliminate root intrusions and help prevent future problems.</p>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"I've been bringing my poodle here for over a year. Consistent quality, fair prices, and my dog actually enjoys going! That says it all."</p>
+                        <p class="testimonial-author">- Jennifer L.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Why Choose Us Section -->
-    <section class="why-choose" id="why-choose">
-        <div class="container">
-            <h2 class="section-title">Why Choose Bethany Repair Plumbing?</h2>
-            <p class="section-subtitle">We're committed to providing the best drain and rooter services in Lincoln, NE</p>
-            <div class="features-grid">
-                <div class="feature-item">
-                    <div class="feature-icon">💯</div>
-                    <h3>Quality Guaranteed</h3>
-                    <p>We stand behind our work with a satisfaction guarantee</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">💰</div>
-                    <h3>Fair Pricing</h3>
-                    <p>Transparent, competitive pricing with no hidden fees</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">⚙️</div>
-                    <h3>Modern Equipment</h3>
-                    <p>State-of-the-art tools and technology for effective solutions</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">👨‍🔧</div>
-                    <h3>Expert Technicians</h3>
-                    <p>Highly trained and experienced plumbing professionals</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🕐</div>
-                    <h3>Fast Response</h3>
-                    <p>Quick arrival times for emergency and scheduled services</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">⭐</div>
-                    <h3>Customer Focused</h3>
-                    <p>Your satisfaction is our top priority on every job</p>
+            <div style="text-align: center; margin-top: 2rem;">
+                <div class="google-reviews">
+                    <h4>Trusted by the Community</h4>
+                    <div class="google-stats">
+                        <span style="color: #FFD700; font-size: 1.5rem;">★★★★★</span>
+                        <span style="font-size: 1.2rem; font-weight: 600;">4.8 Stars</span>
+                        <span style="color: var(--gray);">|</span>
+                        <span style="color: var(--gray);">157 Google Reviews</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <section id="contact">
         <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <p class="section-subtitle">Get in touch for fast, professional drain and rooter service</p>
+            <div class="section-header">
+                <h2>Visit Us Today</h2>
+                <p>We're here to make your pup look and feel amazing</p>
+            </div>
+
             <div class="contact-container">
                 <div class="contact-info">
+                    <h3>Get in Touch</h3>
+
                     <div class="contact-item">
-                        <div class="contact-label">📞 Phone</div>
-                        <div class="contact-value"><a href="tel:4023049133">(402) 304-9133</a></div>
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Location</strong><br>
+                            3700 South 9th Street, Suite J<br>
+                            Lincoln, NE 68502<br>
+                            <em>(Next to Shogun Restaurant)</em>
+                        </div>
                     </div>
+
                     <div class="contact-item">
-                        <div class="contact-label">📍 Address</div>
-                        <div class="contact-value">2310 Jenna Ln<br>Lincoln, NE 68512</div>
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            <a href="tel:402-904-4074" style="color: white; text-decoration: none;">402-904-4074</a>
+                        </div>
                     </div>
+
                     <div class="contact-item">
-                        <div class="contact-label">⏰ Hours</div>
-                        <div class="contact-value">24/7 Emergency Service Available<br>Always Ready to Help!</div>
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            <a href="mailto:contact@lincolnpetparlor.com" style="color: white; text-decoration: none;">contact@lincolnpetparlor.com</a>
+                        </div>
                     </div>
+
                     <div class="contact-item">
-                        <div class="contact-label">🚨 Emergency?</div>
-                        <div class="contact-value">Call us now for immediate assistance!<br><a href="tel:4023049133" style="color: #F29B3D; font-weight: bold;">(402) 304-9133</a></div>
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <strong>Hours</strong>
+                            <ul class="hours-list">
+                                <li><span>Monday</span><span>9am - 5pm</span></li>
+                                <li><span>Tuesday</span><span>8am - 6pm</span></li>
+                                <li><span>Wednesday</span><span>8am - 6pm</span></li>
+                                <li><span>Thursday</span><span>8am - 6pm</span></li>
+                                <li><span>Friday</span><span>8am - 6pm</span></li>
+                                <li><span>Saturday</span><span>10am - 6pm</span></li>
+                                <li><span>Sunday</span><span>Closed</span></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
+
                 <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.9876543210!2d-96.6282!3d40.8000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8796be2310c7e6d1%3A0x123456789abcdef0!2s2310%20Jenna%20Ln%2C%20Lincoln%2C%20NE%2068512!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
-                            allowfullscreen=""
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Bethany Repair Plumbing & Rooter Location"></iframe>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1!2d-96.6852!3d40.7794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8796be28c8a5f3b5%3A0x1234567890!2s3700%20S%209th%20St%2C%20Lincoln%2C%20NE%2068502!5e0!3m2!1sen!2sus!4v1234567890"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
                 </div>
             </div>
         </div>
@@ -801,43 +918,54 @@
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h3>Bethany Repair Plumbing & Rooter</h3>
-                <p>The Drain Specialist</p>
-                <p>Serving Lincoln, NE and surrounding areas with professional drain cleaning and rooter services for over 15 years.</p>
+            <div class="logo" style="color: white; justify-content: center;">Lincoln Pet Parlor</div>
+            <p style="margin-top: 1rem;">Premium Dog Grooming in Lincoln, Nebraska</p>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/lincolnpetparlor" target="_blank" aria-label="Facebook">f</a>
             </div>
-            <div class="footer-section">
-                <h3>Services</h3>
-                <ul>
-                    <li>Emergency Drain Cleaning</li>
-                    <li>Professional Rooter Service</li>
-                    <li>Sewer Video Inspection</li>
-                    <li>Main Line Clearing</li>
-                    <li>Kitchen & Bathroom Drains</li>
-                    <li>Tree Root Removal</li>
-                </ul>
+
+            <div class="footer-text">
+                <p>&copy; 2024 Lincoln Pet Parlor. All rights reserved.</p>
+                <p>3700 South 9th Street, Suite J, Lincoln, NE 68502 | (402) 904-4074</p>
             </div>
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <p><strong>Phone:</strong> <a href="tel:4023049133" style="color: var(--accent-orange); text-decoration: none;">(402) 304-9133</a></p>
-                <p><strong>Address:</strong> 2310 Jenna Ln, Lincoln, NE 68512</p>
-                <p><strong>Hours:</strong> 24/7 Emergency Service</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Bethany Repair Plumbing & Rooter - The Drain Specialist. All rights reserved.</p>
         </div>
     </footer>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-top" id="scrollTop">↑</div>
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
     <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
         // Scroll to Top Button
         const scrollTopBtn = document.getElementById('scrollTop');
 
         window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
+            if (window.scrollY > 300) {
                 scrollTopBtn.classList.add('visible');
             } else {
                 scrollTopBtn.classList.remove('visible');
@@ -851,7 +979,22 @@
             });
         });
 
-        // Fade-in animations on scroll
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -866,20 +1009,12 @@
             });
         }, observerOptions);
 
-        // Observe all service cards, about cards, and feature items
-        document.querySelectorAll('.service-card, .about-card, .feature-item').forEach(el => {
+        // Observe service cards and testimonials
+        document.querySelectorAll('.service-card, .testimonial-card').forEach(el => {
             el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
+            el.style.transform = 'translateY(30px)';
             el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
             observer.observe(el);
-        });
-
-        // Mobile menu handling (if needed in future)
-        // Track phone clicks for analytics (if needed)
-        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-            link.addEventListener('click', () => {
-                console.log('Phone link clicked');
-            });
         });
     </script>
 </body>
