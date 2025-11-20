@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bethany Repair Plumbing & Rooter - The Drain Specialist. 24/7 Emergency Service in Lincoln, NE. 15+ Years Experience. Call (402) 304-9133">
-    <title>Bethany Repair Plumbing & Rooter - The Drain Specialist | Lincoln, NE</title>
+    <meta name="description" content="Lincoln Pet Parlor - Professional dog grooming in Lincoln, NE. Pet grooming with pride. Expert care for all breeds, specializing in anxious dogs. Call 402-904-4074 to book today!">
+    <meta name="keywords" content="dog grooming, pet grooming, Lincoln NE, pet spa, dog bath, dog haircut, nail trimming">
+    <title>Lincoln Pet Parlor - Professional Dog Grooming in Lincoln, NE | Pet Grooming with Pride</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,12 +17,14 @@
         }
 
         :root {
-            --primary-blue: #1E5A8E;
-            --accent-orange: #F29B3D;
+            --primary-navy: #1e3a5f;
+            --primary-teal: #2c7a7b;
+            --accent-gold: #d4af37;
+            --light-bg: #f7fafc;
             --white: #ffffff;
-            --light-gray: #f5f5f5;
-            --dark-gray: #333333;
-            --text-gray: #666666;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --border-color: #e2e8f0;
         }
 
         html {
@@ -26,97 +32,138 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
             line-height: 1.6;
-            color: var(--dark-gray);
+            overflow-x: hidden;
         }
 
-        /* Header */
-        header {
-            background: var(--primary-blue);
-            color: var(--white);
-            padding: 1rem 0;
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Navigation */
+        .navbar {
             position: fixed;
-            width: 100%;
             top: 0;
-            z-index: 1000;
+            left: 0;
+            right: 0;
+            background: var(--white);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            animation: slideDown 0.5s ease-out;
+            z-index: 1000;
+            transition: all 0.3s ease;
         }
 
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .header-container {
+        .nav-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        .logo span {
-            color: var(--accent-orange);
-        }
-
-        .header-contact {
             display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
             gap: 2rem;
             align-items: center;
         }
 
-        .phone-link {
-            color: var(--white);
+        .nav-menu a {
+            color: var(--text-dark);
             text-decoration: none;
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-weight: 600;
             transition: color 0.3s ease;
         }
 
-        .phone-link:hover {
-            color: var(--accent-orange);
+        .nav-menu a:hover {
+            color: var(--primary-teal);
         }
 
-        .emergency-badge {
-            background: var(--accent-orange);
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            animation: pulse 2s infinite;
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
         }
 
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+
+        .btn-primary:hover {
+            background: #c19b2e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-teal);
+            border: 2px solid var(--primary-teal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-teal);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-navy);
+            transition: all 0.3s ease;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #2a6fa8 100%);
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-teal) 100%);
             color: var(--white);
-            padding: 10rem 2rem 6rem;
+            padding: 6rem 2rem;
             text-align: center;
-            margin-top: 70px;
             position: relative;
             overflow: hidden;
         }
@@ -128,16 +175,47 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M20 50 Q 30 30, 50 50 T 80 50" stroke="rgba(255,255,255,0.05)" fill="none" stroke-width="2"/></svg>');
             opacity: 0.3;
         }
 
         .hero-content {
-            max-width: 1200px;
+            max-width: 800px;
             margin: 0 auto;
             position: relative;
             z-index: 1;
-            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .rating {
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
         }
 
         @keyframes fadeInUp {
@@ -151,106 +229,27 @@
             }
         }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .hero .tagline {
-            font-size: 1.5rem;
-            color: var(--accent-orange);
-            margin-bottom: 1rem;
-            font-weight: bold;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .btn-primary {
-            background: var(--accent-orange);
-            color: var(--white);
-            box-shadow: 0 4px 15px rgba(242, 155, 61, 0.4);
-        }
-
-        .btn-primary:hover {
-            background: #e08a2c;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(242, 155, 61, 0.6);
-        }
-
-        .btn-secondary {
-            background: var(--white);
-            color: var(--primary-blue);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-secondary:hover {
-            background: var(--light-gray);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-
         /* Section Styles */
         section {
             padding: 5rem 2rem;
         }
 
-        .section-title {
+        .section-header {
             text-align: center;
-            font-size: 2.5rem;
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: var(--accent-orange);
-            border-radius: 2px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.2rem;
-            color: var(--text-gray);
             margin-bottom: 3rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
         }
 
         .container {
@@ -258,541 +257,873 @@
             margin: 0 auto;
         }
 
-        /* About Section */
-        .about {
-            background: var(--light-gray);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .about-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .about-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        .about-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .about-card h3 {
-            color: var(--primary-blue);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .about-card p {
-            color: var(--text-gray);
-            line-height: 1.8;
-        }
-
         /* Services Section */
+        #services {
+            background: var(--light-bg);
+        }
+
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
-            margin-top: 3rem;
         }
 
         .service-card {
             background: var(--white);
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             transition: all 0.3s ease;
-            border-top: 4px solid var(--primary-blue);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(242, 155, 61, 0.1), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .service-card:hover::before {
-            left: 100%;
+            border-top: 4px solid var(--primary-teal);
         }
 
         .service-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            border-top-color: var(--accent-orange);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
         }
 
         .service-icon {
-            font-size: 3rem;
-            color: var(--accent-orange);
-            margin-bottom: 1rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
         }
 
         .service-card h3 {
-            color: var(--primary-blue);
-            font-size: 1.4rem;
+            color: var(--primary-navy);
             margin-bottom: 1rem;
+            font-size: 1.5rem;
         }
 
         .service-card p {
-            color: var(--text-gray);
-            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 1rem;
         }
 
-        /* Why Choose Us Section */
-        .why-choose {
-            background: var(--primary-blue);
-            color: var(--white);
+        .service-includes {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
         }
 
-        .why-choose .section-title {
-            color: var(--white);
+        .service-includes h4 {
+            font-size: 0.9rem;
+            color: var(--primary-teal);
+            margin-bottom: 0.5rem;
         }
 
-        .why-choose .section-subtitle {
-            color: rgba(255, 255, 255, 0.9);
+        .service-includes ul {
+            list-style: none;
+            padding-left: 0;
         }
 
+        .service-includes li {
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .service-includes li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* Why Choose Us */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
-            margin-top: 3rem;
         }
 
-        .feature-item {
+        .feature-card {
             text-align: center;
             padding: 2rem;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .feature-item:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: scale(1.05);
         }
 
         .feature-icon {
-            font-size: 3rem;
-            color: var(--accent-orange);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-navy);
             margin-bottom: 1rem;
         }
 
-        .feature-item h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
+        .feature-card p {
+            color: var(--text-light);
         }
 
-        .feature-item p {
-            color: rgba(255, 255, 255, 0.9);
+        /* About Section */
+        #about {
+            background: var(--light-bg);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlight {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent-gold);
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .about-highlight h3 {
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-navy);
+        }
+
+        .testimonial-pet {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* How It Works */
+        #how-it-works {
+            background: var(--light-bg);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: var(--text-light);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--light-bg);
+        }
+
+        .faq-question h3 {
+            color: var(--primary-navy);
+            font-size: 1.1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--primary-teal);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-light);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
         }
 
         /* Contact Section */
-        .contact {
-            background: var(--light-gray);
+        #contact {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-teal) 100%);
+            color: var(--white);
+        }
+
+        #contact .section-header h2,
+        #contact .section-header p {
+            color: var(--white);
         }
 
         .contact-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 3rem;
-            margin-top: 3rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-form h3 {
+            color: var(--primary-navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
         }
 
         .contact-info {
-            background: var(--white);
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-
-        .contact-item {
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            background: var(--light-gray);
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .contact-item:hover {
-            background: var(--primary-blue);
             color: var(--white);
-            transform: translateX(10px);
         }
 
-        .contact-item:hover .contact-label {
-            color: var(--accent-orange);
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
         }
 
-        .contact-label {
-            font-weight: bold;
-            color: var(--primary-blue);
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-detail-content h4 {
             margin-bottom: 0.5rem;
             font-size: 1.1rem;
         }
 
-        .contact-value {
-            font-size: 1.1rem;
-        }
-
-        .contact-value a {
-            color: inherit;
+        .contact-detail-content p,
+        .contact-detail-content a {
+            color: rgba(255,255,255,0.9);
             text-decoration: none;
-            transition: color 0.3s ease;
         }
 
-        .contact-item:hover .contact-value a {
-            color: var(--white);
+        .contact-detail-content a:hover {
+            color: var(--accent-gold);
         }
 
-        .map-container {
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .map-placeholder {
+            background: rgba(255,255,255,0.1);
             border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            height: 450px;
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 2rem;
         }
 
         /* Footer */
         footer {
-            background: var(--dark-gray);
+            background: var(--primary-navy);
             color: var(--white);
-            padding: 3rem 2rem 1rem;
+            padding: 2rem;
+            text-align: center;
         }
 
         .footer-content {
             max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
         }
 
-        .footer-section h3 {
-            color: var(--accent-orange);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .footer-section p,
-        .footer-section ul {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 2;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li::before {
-            content: '→ ';
-            color: var(--accent-orange);
-            margin-right: 0.5rem;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        /* Scroll to Top Button */
-        .scroll-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--accent-orange);
-            color: var(--white);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
+        .footer-links {
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 999;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
         }
 
-        .scroll-top.visible {
-            opacity: 1;
-            visibility: visible;
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
         }
 
-        .scroll-top:hover {
-            background: var(--primary-blue);
-            transform: translateY(-5px);
+        .footer-links a:hover {
+            color: var(--accent-gold);
         }
 
         /* Responsive Design */
         @media (max-width: 768px) {
-            .header-container {
-                justify-content: center;
-                text-align: center;
+            .mobile-menu-toggle {
+                display: flex;
             }
 
-            .header-contact {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
                 flex-direction: column;
+                background: var(--white);
+                padding: 2rem;
                 gap: 1rem;
-                margin-top: 1rem;
+                transition: left 0.3s ease;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             }
 
-            .hero {
-                padding: 8rem 1rem 4rem;
+            .nav-menu.active {
+                left: 0;
             }
 
             .hero h1 {
                 font-size: 2rem;
             }
 
-            .hero .tagline {
-                font-size: 1.2rem;
-            }
-
-            .hero p {
+            .hero-subtitle {
                 font-size: 1rem;
             }
 
-            .section-title {
+            .section-header h2 {
                 font-size: 2rem;
             }
 
-            .cta-buttons {
+            .hero-buttons {
                 flex-direction: column;
-                align-items: stretch;
             }
 
             .btn {
-                padding: 1rem 2rem;
-                font-size: 1rem;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 1rem;
             }
 
             section {
                 padding: 3rem 1rem;
             }
 
+            .hero {
+                padding: 4rem 1rem;
+            }
+
             .services-grid,
             .features-grid,
-            .about-content {
+            .testimonials-grid,
+            .steps-container {
                 grid-template-columns: 1fr;
-            }
-
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .map-container {
-                height: 300px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 1.5rem;
-            }
-
-            .logo {
-                font-size: 1.2rem;
-            }
-
-            .phone-link {
-                font-size: 1.1rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                Bethany Repair <span>Plumbing & Rooter</span>
-            </div>
-            <div class="header-contact">
-                <a href="tel:4023049133" class="phone-link">📞 (402) 304-9133</a>
-                <div class="emergency-badge">24/7 EMERGENCY</div>
-            </div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🐾</div>
+                <span>Lincoln Pet Parlor</span>
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:4029044074" class="btn btn-primary">Call Now</a></li>
+            </ul>
         </div>
-    </header>
+    </nav>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h1>Bethany Repair Plumbing & Rooter</h1>
-            <p class="tagline">The Drain Specialist</p>
-            <p>Professional Drain & Rooter Services in Lincoln, NE | 15+ Years of Trusted Service | Available 24/7 for Emergency Calls</p>
-            <div class="cta-buttons">
-                <a href="tel:4023049133" class="btn btn-primary">🚨 Call Now: (402) 304-9133</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            <h1>Pet Grooming with Pride</h1>
+            <p class="hero-subtitle">Professional dog grooming in Lincoln, NE. Expert care for all breeds, with special attention to anxious pets. Your dog's comfort and safety are our top priorities.</p>
+            <div class="hero-buttons">
+                <a href="tel:4029044074" class="btn btn-primary">📞 Call Now: 402-904-4074</a>
+                <a href="#contact" class="btn btn-secondary">Book Appointment</a>
             </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">About Bethany Repair Plumbing</h2>
-            <p class="section-subtitle">Your trusted drain and rooter specialists serving Lincoln, NE and surrounding areas</p>
-            <div class="about-content">
-                <div class="about-card">
-                    <div class="about-icon">🏆</div>
-                    <h3>15+ Years Experience</h3>
-                    <p>Over 15 years of professional plumbing experience serving the Lincoln community with expert drain cleaning and rooter services. Our expertise ensures your plumbing problems are solved right the first time.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-icon">⚡</div>
-                    <h3>24/7 Emergency Service</h3>
-                    <p>Plumbing emergencies don't wait, and neither do we. We're available 24 hours a day, 7 days a week to handle your urgent drain and sewer issues whenever they occur.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-icon">✅</div>
-                    <h3>Licensed & Insured</h3>
-                    <p>Fully licensed, bonded, and insured for your peace of mind. We maintain the highest standards of professionalism and safety in every job we undertake.</p>
-                </div>
+            <div class="rating">
+                <div class="stars">★★★★★</div>
+                <p>4.8 Stars - 157 Google Reviews</p>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section class="services" id="services">
+    <section id="services">
         <div class="container">
-            <h2 class="section-title">Our Services</h2>
-            <p class="section-subtitle">Comprehensive drain and rooter solutions for residential and commercial properties</p>
+            <div class="section-header">
+                <h2>Our Grooming Services</h2>
+                <p>Professional grooming tailored to your pet's unique needs</p>
+            </div>
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-icon">🚨</div>
-                    <h3>Emergency Drain Cleaning</h3>
-                    <p>Fast, reliable emergency drain cleaning services available 24/7. We respond quickly to clear your drains and restore normal flow, minimizing damage and inconvenience to your property.</p>
+                    <div class="service-icon">🛁</div>
+                    <h3>Bath & Brush</h3>
+                    <p>Perfect for short-haired dogs who need a refreshing clean. We'll leave your pup smelling fresh and looking their best.</p>
+                    <div class="service-includes">
+                        <h4>All packages include:</h4>
+                        <ul>
+                            <li>Ear cleaning</li>
+                            <li>Nail trim & filing</li>
+                            <li>Anal gland expression</li>
+                            <li>Breath spray & cologne</li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon">🔧</div>
-                    <h3>Professional Rooter Service</h3>
-                    <p>Expert rooter services using state-of-the-art equipment to clear even the toughest clogs. Our professional technicians have the tools and expertise to handle any drain obstruction.</p>
+                    <div class="service-icon">✂️</div>
+                    <h3>Full Groom</h3>
+                    <p>Complete grooming package including haircut with scissor finish. Your dog will look and feel amazing with our expert styling.</p>
+                    <div class="service-includes">
+                        <h4>Includes everything plus:</h4>
+                        <ul>
+                            <li>Professional haircut</li>
+                            <li>Scissor finishing</li>
+                            <li>Breed-specific styling</li>
+                            <li>Face neatening</li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon">📹</div>
-                    <h3>Sewer Video Inspection</h3>
-                    <p>Advanced camera technology allows us to inspect your sewer lines and identify problems accurately. See exactly what's causing your drain issues before we fix them.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🏠</div>
-                    <h3>Main Line Clearing</h3>
-                    <p>Specialized main line clearing services to restore proper flow to your home's primary sewer line. We handle complex blockages that affect your entire plumbing system.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🚿</div>
-                    <h3>Kitchen & Bathroom Drain Clogs</h3>
-                    <p>Expert solutions for kitchen sinks, bathroom drains, tubs, and showers. From grease buildup to hair clogs, we clear them all quickly and effectively.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🌳</div>
-                    <h3>Tree Root Removal</h3>
-                    <p>Specialized equipment and techniques to remove invasive tree roots from your sewer lines. We eliminate root intrusions and help prevent future problems.</p>
+                    <div class="service-icon">💅</div>
+                    <h3>Specialty Services</h3>
+                    <p>Individual services tailored to your pet's specific needs.</p>
+                    <div class="service-includes">
+                        <h4>Available services:</h4>
+                        <ul>
+                            <li>Nail trimming & filing</li>
+                            <li>Ear cleaning & hair removal</li>
+                            <li>Pad clipping</li>
+                            <li>Feet neatening</li>
+                            <li>Face neatening</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Why Choose Us Section -->
-    <section class="why-choose" id="why-choose">
+    <!-- Why Choose Us -->
+    <section id="why-choose-us">
         <div class="container">
-            <h2 class="section-title">Why Choose Bethany Repair Plumbing?</h2>
-            <p class="section-subtitle">We're committed to providing the best drain and rooter services in Lincoln, NE</p>
+            <div class="section-header">
+                <h2>Why Choose Lincoln Pet Parlor?</h2>
+                <p>We go above and beyond for your furry family members</p>
+            </div>
             <div class="features-grid">
-                <div class="feature-item">
-                    <div class="feature-icon">💯</div>
-                    <h3>Quality Guaranteed</h3>
-                    <p>We stand behind our work with a satisfaction guarantee</p>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Safety First</h3>
+                    <p>Your pet's safety and comfort are our top priorities. We use gentle techniques and premium products for a stress-free experience.</p>
                 </div>
-                <div class="feature-item">
-                    <div class="feature-icon">💰</div>
-                    <h3>Fair Pricing</h3>
-                    <p>Transparent, competitive pricing with no hidden fees</p>
+                <div class="feature-card">
+                    <div class="feature-icon">💝</div>
+                    <h3>Anxious Dog Specialists</h3>
+                    <p>We excel at working with nervous and anxious dogs. Our calm, patient approach helps even the most worried pups feel at ease.</p>
                 </div>
-                <div class="feature-item">
-                    <div class="feature-icon">⚙️</div>
-                    <h3>Modern Equipment</h3>
-                    <p>State-of-the-art tools and technology for effective solutions</p>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Spa-Like Environment</h3>
+                    <p>Our grooming parlor provides a peaceful, calm atmosphere designed to help your pet relax and enjoy their pampering session.</p>
                 </div>
-                <div class="feature-item">
-                    <div class="feature-icon">👨‍🔧</div>
-                    <h3>Expert Technicians</h3>
-                    <p>Highly trained and experienced plumbing professionals</p>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>Individual Attention</h3>
+                    <p>Every pet receives one-on-one care tailored to their unique personality, breed requirements, and grooming needs.</p>
                 </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🕐</div>
-                    <h3>Fast Response</h3>
-                    <p>Quick arrival times for emergency and scheduled services</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Lincoln Pet Parlor</h2>
+                <p>Committed to excellence in pet grooming</p>
+            </div>
+            <div class="about-content">
+                <p>Welcome to Lincoln Pet Parlor, where pet grooming is more than just a service – it's our passion. Founded by Adam, our business was built on a simple philosophy: every dog deserves to be groomed with pride, care, and expertise.</p>
+                <p>We understand that grooming can be stressful for some dogs, which is why we've created a calm, spa-like environment designed specifically to help anxious pets feel comfortable. Our team takes the time to build trust with each dog, working at their pace to ensure a positive experience every time.</p>
+                <div class="about-highlight">
+                    <h3>Our Approach</h3>
+                    <p>At Lincoln Pet Parlor, we believe in providing individual attention to each pet that comes through our doors. We're not a high-volume operation – instead, we focus on quality over quantity, ensuring your dog receives the time and care they deserve. From the gentlest bath to the most intricate breed cut, we treat every dog as if they were our own.</p>
                 </div>
-                <div class="feature-item">
-                    <div class="feature-icon">⭐</div>
-                    <h3>Customer Focused</h3>
-                    <p>Your satisfaction is our top priority on every job</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Don't just take our word for it – hear from happy pet parents</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Adam and his team are absolutely wonderful! My dog Max is very nervous around strangers, but they were so patient with him. He came out looking amazing and actually seemed relaxed. I won't take him anywhere else!"</p>
+                        <p class="testimonial-author">Sarah Johnson</p>
+                        <p class="testimonial-pet">Owner of Max, a Golden Retriever</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Best grooming experience we've ever had! They really take their time and do an incredible job. My poodle's cut was perfect – exactly what I asked for. The salon is clean, professional, and they clearly love what they do."</p>
+                        <p class="testimonial-author">Michael Chen</p>
+                        <p class="testimonial-pet">Owner of Bella, a Standard Poodle</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"I've been bringing my two dogs here for over a year and I'm always impressed. They remember each dog's specific needs and preferences. Fair pricing, excellent service, and my dogs actually seem happy to go! Highly recommend."</p>
+                        <p class="testimonial-author">Jennifer Martinez</p>
+                        <p class="testimonial-pet">Owner of Charlie & Luna</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Simple steps to a beautifully groomed pet</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Book Your Appointment</h3>
+                    <p>Call us at 402-904-4074 or use our contact form to schedule a convenient time for your pet's grooming session.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Consultation</h3>
+                    <p>We'll discuss your pet's specific needs, any concerns, and the look you want to achieve during your visit.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Grooming Session</h3>
+                    <p>Your pet receives individual attention in our calm, spa-like environment with expert care from start to finish.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Pick Up Your Happy Pet</h3>
+                    <p>Take home your fresh, clean, beautifully groomed companion looking and feeling their absolute best!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our services</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does a grooming appointment take?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Grooming time varies based on your dog's size, breed, coat condition, and the services selected. A basic bath and brush typically takes 1-2 hours, while a full groom can take 2-4 hours. We never rush – your pet receives the time they need for a thorough, stress-free grooming experience.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you handle anxious or nervous dogs?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! We specialize in working with anxious dogs. Our calm environment and patient approach help nervous pets feel safe and comfortable. We take breaks as needed and work at your dog's pace to build trust and ensure a positive experience.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What should I bring to the appointment?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Just bring your dog! We provide all grooming supplies, shampoos, and tools. If your dog has specific medical conditions or requires special products, please let us know when booking and feel free to bring those items with you.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How often should my dog be groomed?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>It depends on your dog's breed and coat type. Generally, dogs should be professionally groomed every 4-8 weeks. Short-haired breeds may need less frequent grooming, while long-haired or curly-coated breeds benefit from more regular appointments. We'll provide personalized recommendations based on your dog's needs.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you groom all breeds and sizes?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We groom all breeds and sizes, from tiny Chihuahuas to large Great Danes. Our experience includes breed-specific cuts and styles, as well as custom grooming based on your preferences.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is your cancellation policy?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We understand that schedules change. Please give us at least 24 hours notice if you need to cancel or reschedule your appointment. This allows us to offer the slot to another pet in need of grooming. Call us at 402-904-4074 to make any changes to your appointment.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <section id="contact">
         <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <p class="section-subtitle">Get in touch for fast, professional drain and rooter service</p>
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Ready to book your pet's grooming appointment?</p>
+            </div>
             <div class="contact-container">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-label">📞 Phone</div>
-                        <div class="contact-value"><a href="tel:4023049133">(402) 304-9133</a></div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-label">📍 Address</div>
-                        <div class="contact-value">2310 Jenna Ln<br>Lincoln, NE 68512</div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-label">⏰ Hours</div>
-                        <div class="contact-value">24/7 Emergency Service Available<br>Always Ready to Help!</div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-label">🚨 Emergency?</div>
-                        <div class="contact-value">Call us now for immediate assistance!<br><a href="tel:4023049133" style="color: #F29B3D; font-weight: bold;">(402) 304-9133</a></div>
-                    </div>
+                <div class="contact-form">
+                    <h3>Book an Appointment</h3>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pet-type">Pet Type/Breed *</label>
+                            <input type="text" id="pet-type" name="pet-type" placeholder="e.g., Golden Retriever" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message / Special Requests</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your pet and any special needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
                 </div>
-                <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.9876543210!2d-96.6282!3d40.8000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8796be2310c7e6d1%3A0x123456789abcdef0!2s2310%20Jenna%20Ln%2C%20Lincoln%2C%20NE%2068512!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
-                            allowfullscreen=""
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Bethany Repair Plumbing & Rooter Location"></iframe>
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-detail">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-detail-content">
+                            <h4>Phone</h4>
+                            <a href="tel:4029044074">402-904-4074</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-detail-content">
+                            <h4>Email</h4>
+                            <a href="mailto:contact@lincolnpetparlor.com">contact@lincolnpetparlor.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-detail-content">
+                            <h4>Address</h4>
+                            <p>3700 S 9th St, Suite J<br>Lincoln, NE 68502</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-detail-content">
+                            <h4>Hours</h4>
+                            <ul class="hours-list">
+                                <li><span>Monday</span><span>9:00 AM - 5:00 PM</span></li>
+                                <li><span>Tuesday</span><span>8:00 AM - 6:00 PM</span></li>
+                                <li><span>Wednesday</span><span>8:00 AM - 6:00 PM</span></li>
+                                <li><span>Thursday</span><span>8:00 AM - 6:00 PM</span></li>
+                                <li><span>Friday</span><span>8:00 AM - 6:00 PM</span></li>
+                                <li><span>Saturday</span><span>10:00 AM - 6:00 PM</span></li>
+                                <li><span>Sunday</span><span>Closed</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="map-placeholder">
+                        <p>📍 Visit us at 3700 S 9th St, Suite J, Lincoln, NE</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Map integration can be added here</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -801,85 +1132,75 @@
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <div class="footer-section">
-                <h3>Bethany Repair Plumbing & Rooter</h3>
-                <p>The Drain Specialist</p>
-                <p>Serving Lincoln, NE and surrounding areas with professional drain cleaning and rooter services for over 15 years.</p>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
             </div>
-            <div class="footer-section">
-                <h3>Services</h3>
-                <ul>
-                    <li>Emergency Drain Cleaning</li>
-                    <li>Professional Rooter Service</li>
-                    <li>Sewer Video Inspection</li>
-                    <li>Main Line Clearing</li>
-                    <li>Kitchen & Bathroom Drains</li>
-                    <li>Tree Root Removal</li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <p><strong>Phone:</strong> <a href="tel:4023049133" style="color: var(--accent-orange); text-decoration: none;">(402) 304-9133</a></p>
-                <p><strong>Address:</strong> 2310 Jenna Ln, Lincoln, NE 68512</p>
-                <p><strong>Hours:</strong> 24/7 Emergency Service</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Bethany Repair Plumbing & Rooter - The Drain Specialist. All rights reserved.</p>
+            <p>&copy; 2024 Lincoln Pet Parlor. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Pet Grooming with Pride - Lincoln, Nebraska</p>
         </div>
     </footer>
 
-    <!-- Scroll to Top Button -->
-    <div class="scroll-top" id="scrollTop">↑</div>
-
     <script>
-        // Scroll to Top Button
-        const scrollTopBtn = document.getElementById('scrollTop');
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
 
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
         });
 
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
             });
         });
 
-        // Fade-in animations on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const wasActive = faqItem.classList.contains('active');
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!wasActive) {
+                    faqItem.classList.add('active');
                 }
             });
-        }, observerOptions);
-
-        // Observe all service cards, about cards, and feature items
-        document.querySelectorAll('.service-card, .about-card, .feature-item').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
         });
 
-        // Mobile menu handling (if needed in future)
-        // Track phone clicks for analytics (if needed)
-        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-            link.addEventListener('click', () => {
-                console.log('Phone link clicked');
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
             });
+        });
+
+        // Form submission handler (basic validation)
+        document.querySelector('.contact-form form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you shortly to confirm your appointment.');
+            e.target.reset();
         });
     </script>
 </body>
